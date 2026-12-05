@@ -14,7 +14,6 @@ const PRICING = {
   PS4: { base: 100, extra: 30 },
   PS2: { base: 80, extra: 20 },
   happyHours: { percentOff: 10, fromHour: 10, toHour: 16 }, // weekdays, start time 10:00–15:59
-  weekdayBonusMins: 30, // weekdays: book 1 hr or more, get 30 min free
   maxPlayers: 4,
   maxHours: 6,
 };
@@ -27,8 +26,7 @@ function quote(consoleName, players, hours, when) {
   const perHour = p.base + (players - 1) * p.extra;
   const subtotal = perHour * hours;
   const discount = when === "happy" ? Math.round((subtotal * PRICING.happyHours.percentOff) / 100) : 0;
-  const bonusMins = when === "weekend" ? 0 : PRICING.weekdayBonusMins;
-  return { perHour, subtotal, discount, total: subtotal - discount, bonusMins };
+  return { perHour, subtotal, discount, total: subtotal - discount };
 }
 
 /** Which deal window does a date (YYYY-MM-DD) + time (HH:MM) fall in? */
@@ -95,7 +93,7 @@ const updateCalc = () => {
     `${rupees(q.perHour)}/hr × ${calcState.hours} hr` + (calcState.players > 1 ? ` · ${rupees(q.total / calcState.players)} each` : ""),
   ];
   if (q.discount) lines.push(`Happy-hours discount: −${rupees(q.discount)}`);
-  if (q.bonusMins) lines.push(`Play ${calcState.hours} hr + 30 min free`);
+  if (!q.discount && when !== "weekend") lines.push("Start 10 AM–4 PM on a weekday to save 10%");
   document.getElementById("cDetail").innerHTML = lines.join("<br/>");
 };
 calc.addEventListener("change", updateCalc);
@@ -179,14 +177,15 @@ const updateSummary = () => {
     summary.classList.remove("is-on");
     return;
   }
-  const playMins = d.hours * 60 + d.q.bonusMins;
+  const playMins = d.hours * 60;
   const perks = [];
   if (d.q.discount) perks.push(`<b>10% off</b> happy hours (−${rupees(d.q.discount)})`);
-  if (d.q.bonusMins) perks.push(`<b>+½ hr free</b> weekday bonus`);
   summary.innerHTML =
     `<b>${d.console}</b> · ${d.players} player${d.players > 1 ? "s" : ""} · ${fmtDate(d.date)} · ${fmtTime(d.time)} – ${fmtTime(endTime(d.time, playMins))}` +
     `<br/>Estimated price: <b>${rupees(d.q.total)}</b>` +
-    (perks.length ? `<br/>Includes ${perks.join(" and ")}.` : `<br/>Weekend rate. Book early, weekends fill up fast!`);
+    (perks.length ? `<br/>Includes ${perks.join(" and ")}.`
+      : d.when === "weekend" ? `<br/>Weekend rate. Book early, weekends fill up fast!`
+      : `<br/>Tip: start between 10 AM and 4 PM on a weekday to save 10%.`);
   summary.classList.add("is-on");
 };
 form.addEventListener("input", updateSummary);
@@ -212,7 +211,6 @@ const validate = (d) => {
 const buildMessage = (d) => {
   const extras = [];
   if (d.q.discount) extras.push("10% weekday happy-hours discount");
-  if (d.q.bonusMins) extras.push("+½ hr weekday bonus");
   const lines = [
     `Hi ${SHOP.name}! I'd like to book a slot.`,
     ``,

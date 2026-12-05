@@ -15,7 +15,7 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 ## Features
 
 - **Booking flow with no backend.** Customers pick console, players, date, time and duration. The form shows a **live price estimate** with weekday deals applied, then opens WhatsApp or SMS with the booking already written.
-- **Prices & deals.** Per-hour prices for each console with add-ons for extra players, a **quick price checker** (which can send its choice straight into the booking form), Weekday Happy Hours (10% off, Mon–Fri 10 AM–4 PM) and Weekday Bonus Time (+½ hr free). All prices live in one `PRICING` object in `js/main.js`.
+- **Prices & deals.** Per-hour prices for each console with add-ons for extra players, a **quick price checker** (which can send its choice straight into the booking form), Weekday Happy Hours (10% off, Mon–Fri 10 AM–4 PM). All prices live in one `PRICING` object in `js/main.js`.
 - **Free Arcade: 7 original browser games** built from scratch with Canvas and the Web Audio API:
   - ⚡ *Reflex Test*, △ *Combo Memory*, ⚽ *Penalty Kings*
   - 🕹️ *Pocket 4-in-1*: a 90s brick-game style handheld with **Snake, Brick Racer, Block Stack and Brick Breaker** on a 10×20 LCD, with an on-screen D-pad and A/B buttons, keyboard controls, pause and hi-scores
