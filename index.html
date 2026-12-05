@@ -54,6 +54,7 @@
       <nav class="nav__links" aria-label="Main">
         <a href="#stations">Stations</a>
         <a href="#games">Games</a>
+        <a href="#arcade">Arcade</a>
         <a href="#offer">Offer</a>
         <a href="#visit">Visit</a>
       </nav>
@@ -215,6 +216,76 @@
       </div>
     </section>
 
+    <!-- ============ ARCADE (mini-games) ============ -->
+    <section class="section arcade-sec" id="arcade">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">03 · Free arcade</p>
+          <h2>Warm up your thumbs. Play right here.</h2>
+          <p class="section__sub">Three quick games made just for Console Corner. Set a score, challenge your friends, then settle it on a big screen.</p>
+        </header>
+
+        <div class="arcade">
+          <div class="arcade__tabs" role="tablist" aria-label="Mini-games">
+            <button class="arcade__tab is-active" role="tab" aria-selected="true" aria-controls="game-reflex" id="tab-reflex" data-game="reflex">
+              <span class="arcade__tab-ico">⚡</span><span><b>Reflex Test</b><small>How fast are you?</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-combo" id="tab-combo" data-game="combo" tabindex="-1">
+              <span class="arcade__tab-ico">△</span><span><b>Combo Memory</b><small>Repeat the button combo</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-penalty" id="tab-penalty" data-game="penalty" tabindex="-1">
+              <span class="arcade__tab-ico">⚽</span><span><b>Penalty Kings</b><small>5 shots. Beat the keeper.</small></span>
+            </button>
+          </div>
+
+          <div class="arcade__screen">
+            <!-- Reflex -->
+            <div class="game" id="game-reflex" role="tabpanel" aria-labelledby="tab-reflex">
+              <div class="game__hud"><span>Best: <b data-best="reflex">–</b></span><span class="game__keys">Tap the pad or press <kbd>Space</kbd></span></div>
+              <button class="reflex-pad" id="reflexPad" type="button" data-state="idle">
+                <span class="reflex-pad__big">Tap to start</span>
+                <span class="reflex-pad__small">Wait for red, then tap as fast as you can.</span>
+              </button>
+            </div>
+
+            <!-- Combo -->
+            <div class="game" id="game-combo" role="tabpanel" aria-labelledby="tab-combo" hidden>
+              <div class="game__hud"><span>Level: <b id="comboLevel">0</b></span><span>Best: <b data-best="combo">–</b></span><span class="game__keys">Keys: <kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd><kbd>←</kbd></span></div>
+              <div class="combo">
+                <p class="combo__msg" id="comboMsg" aria-live="polite">Watch the combo, then repeat it.</p>
+                <div class="combo__pad" id="comboPad">
+                  <button type="button" class="cbtn cbtn--tri" data-i="0" aria-label="Triangle"><svg viewBox="0 0 40 40"><path d="M20 7 34 31H6z"/></svg></button>
+                  <button type="button" class="cbtn cbtn--cir" data-i="1" aria-label="Circle"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/></svg></button>
+                  <button type="button" class="cbtn cbtn--crs" data-i="2" aria-label="Cross"><svg viewBox="0 0 40 40"><path d="M9 9l22 22M31 9 9 31"/></svg></button>
+                  <button type="button" class="cbtn cbtn--sqr" data-i="3" aria-label="Square"><svg viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22"/></svg></button>
+                </div>
+                <button type="button" class="btn btn--red" id="comboStart">Start</button>
+              </div>
+            </div>
+
+            <!-- Penalty -->
+            <div class="game" id="game-penalty" role="tabpanel" aria-labelledby="tab-penalty" hidden>
+              <div class="game__hud"><span>Goals: <b id="penGoals">0</b>/5</span><span>Best: <b data-best="penalty">–</b></span><span class="game__keys">Tap or <kbd>Space</kbd> to shoot</span></div>
+              <canvas class="pen-canvas" id="penCanvas" width="720" height="420" aria-label="Penalty shootout game. Tap to shoot when the target is where the keeper isn't."></canvas>
+              <div class="pen-shots" id="penShots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+
+            <!-- Result overlay -->
+            <div class="result" id="result" hidden>
+              <p class="result__label" id="resultLabel">Your score</p>
+              <p class="result__score" id="resultScore">0</p>
+              <p class="result__rank" id="resultRank"></p>
+              <div class="result__actions">
+                <button type="button" class="btn btn--ghost" id="resultAgain">Play again</button>
+                <a class="btn btn--ghost" id="resultShare" target="_blank" rel="noopener" href="#">Challenge a friend</a>
+                <a class="btn btn--red" href="#book">Play for real: book a slot</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ OFFER ============ -->
     <section class="section" id="offer">
       <div class="wrap offer">
@@ -238,7 +309,7 @@
     <section class="section section--alt" id="book">
       <div class="wrap book">
         <div class="book__intro">
-          <p class="kicker">03 · Book your slot</p>
+          <p class="kicker">04 · Book your slot</p>
           <h2>Lock in your station in under a minute.</h2>
           <ol class="steps">
             <li><b>Pick</b> your console, date and time below.</li>
@@ -338,7 +409,7 @@
     <section class="section" id="gallery">
       <div class="wrap">
         <header class="section__head">
-          <p class="kicker">04 · Inside the lounge</p>
+          <p class="kicker">05 · Inside the lounge</p>
           <h2>Brick walls, red light, big screens.</h2>
         </header>
         <div class="gallery">
@@ -362,7 +433,7 @@
     <section class="section section--alt" id="visit">
       <div class="wrap visit">
         <div class="visit__info">
-          <p class="kicker">05 · Visit us</p>
+          <p class="kicker">06 · Visit us</p>
           <h2>Come play in Villianur.</h2>
           <address>
             No 38, Moogambigai Nagar,<br />
@@ -406,5 +477,6 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script src="js/arcade.js"></script>
 </body>
 </html>

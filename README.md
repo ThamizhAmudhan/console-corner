@@ -10,6 +10,11 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 
 - **Booking flow with no backend.** The form checks the name, phone number and date. It shows the start and end time, including the opening-offer bonus. Then it opens WhatsApp or SMS with the message filled in.
 - **Mobile first.** A sticky Call / Text / Book bar appears on phones, and there are tap-to-call links throughout.
+- **Free Arcade: 3 original mini-games** built from scratch with Canvas and the Web Audio API:
+  - ⚡ *Reflex Test*: wait for red, tap fast, average of 3 rounds
+  - △ *Combo Memory*: repeat a growing △ ○ ✕ □ button sequence (keyboard arrows supported)
+  - ⚽ *Penalty Kings*: time your shot past a diving keeper, 5 penalties
+  - Personal bests are saved in the visitor's browser. A "Challenge a friend" button shares the score on WhatsApp, and every result links to booking.
 - **Opening offer section** (book 1 hr, get ½ hr free), connected to the booking form.
 - **Local SEO.** It has `EntertainmentBusiness` structured data (JSON-LD), meta description and Open Graph tags for link previews on WhatsApp and Instagram.
 - **Accessible.** It uses semantic HTML, a skip link, labelled form fields, visible focus states and `prefers-reduced-motion` support.
@@ -27,6 +32,7 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 ├── index.html          # All page sections
 ├── css/style.css       # Design system + responsive layout
 ├── js/main.js          # Booking form, scroll effects, mobile bar
+├── js/arcade.js        # Mini-games (Reflex, Combo Memory, Penalty Kings)
 ├── assets/img/         # Logo, lounge photos, opening poster
 └── docs/               # README screenshots
 ```
