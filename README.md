@@ -1,5 +1,7 @@
 # Console Corner · Gaming Lounge Website
 
+🌐 **Live site: [consolecornerpy.in](https://consolecornerpy.in)**
+
 **Play Beyond Reality.** The website for **Console Corner**, a PlayStation gaming lounge in Villianur, Pondicherry, with 2× PS5, 1× PS4 and 1× PS2.
 
 The site is built to turn visitors into bookings. Customers pick a console, date, time and group size. The site then opens WhatsApp or SMS with the booking already written out, so they can send it in one tap. Call buttons are always one tap away too.
