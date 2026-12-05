@@ -16,6 +16,9 @@
   };
 
   const GAMES = {
+    street:  { title: "Street Racer",  unit: "",   lowerIsBetter: false },
+    blaster: { title: "Space Blaster", unit: "",   lowerIsBetter: false },
+    runner:  { title: "Neon Runner",   unit: " m", lowerIsBetter: false },
     reflex:  { title: "Reflex Test",  unit: "ms", lowerIsBetter: true },
     combo:   { title: "Combo Memory", unit: "",   lowerIsBetter: false },
     penalty: { title: "Penalty Kings", unit: "/5", lowerIsBetter: false },
@@ -71,7 +74,7 @@
 
   /* ---------- Tabs ---------- */
   const tabs = $$(".arcade__tab");
-  let active = "reflex";
+  let active = "street";
   const activate = (game) => {
     active = game;
     hideResult();
@@ -88,7 +91,11 @@
     document.dispatchEvent(new CustomEvent("arcade:tab", { detail: game }));
   };
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => activate(t.dataset.game));
+    t.addEventListener("click", (e) => {
+      activate(t.dataset.game);
+      // Mouse/touch click: release focus so arrow keys control the game, not the tabs
+      if (e.detail > 0) t.blur();
+    });
     t.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
@@ -105,7 +112,7 @@
   };
   document.addEventListener("keydown", (e) => {
     if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || !arcadeInView()) return;
-    if (!result.hidden || active === "retro") return;
+    if (!result.hidden || !["reflex", "combo", "penalty"].includes(active)) return;
     if (e.code === "Space") {
       if (document.activeElement?.classList.contains("arcade__tab")) return;
       if (active === "reflex") { e.preventDefault(); Reflex.tap(); }

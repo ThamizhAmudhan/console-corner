@@ -8,18 +8,24 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 
 ![Desktop screenshot](docs/screenshot.jpg)
 
-| Prices & deals | 90s handheld arcade |
+| Prices & deals | 90s handheld |
 |---|---|
 | ![Prices](docs/screenshot-prices.jpg) | ![Arcade](docs/screenshot-arcade.jpg) |
+
+![Street Racer, Space Blaster and Neon Runner](docs/screenshot-games.jpg)
 
 ## Features
 
 - **Booking flow with no backend.** Customers pick console, players, date, time and duration. The form shows a **live price estimate** with weekday deals applied, then opens WhatsApp or SMS with the booking already written.
 - **Prices & deals.** Per-hour prices for each console with add-ons for extra players, a **quick price checker** (which can send its choice straight into the booking form), Weekday Happy Hours (10% off, Mon–Fri 10 AM–4 PM). All prices live in one `PRICING` object in `js/main.js`.
-- **Free Arcade: 7 original browser games** built from scratch with Canvas and the Web Audio API:
-  - ⚡ *Reflex Test*, △ *Combo Memory*, ⚽ *Penalty Kings*
-  - 🕹️ *Pocket 4-in-1*: a 90s brick-game style handheld with **Snake, Brick Racer, Block Stack and Brick Breaker** on a 10×20 LCD, with an on-screen D-pad and A/B buttons, keyboard controls, pause and hi-scores
-  - Personal bests are saved in the visitor's browser, a "Challenge a friend" button shares scores on WhatsApp, and every result links to booking
+- **Free Arcade: 10 original browser games** built from scratch with Canvas and the Web Audio API:
+  - 🏎️ *Street Racer*: a top-down 3-lane traffic racer with coins and speed that keeps rising
+  - ⚽ *Penalty Kings*: time your shots past a diving keeper
+  - 🚀 *Space Blaster*: an auto-firing shooter against alien waves
+  - 🏃 *Neon Runner*: a jump-and-run with variable jump height, blocks and drones
+  - 🕹️ *Pocket 4-in-1*: a 90s brick-game style handheld with **Snake, Brick Racer, Block Stack and Brick Breaker**
+  - ⚡ *Reflex Test* and △ *Combo Memory*
+  - Touch and keyboard controls, auto-pause when scrolled away, personal bests saved in the browser, a "Challenge a friend" button that shares scores on WhatsApp, and a booking link after every game
 - **Feedback.** A star rating, quick tags and a message that go to the owner on WhatsApp.
 - **Mobile first.** A sticky Call / Text / Book bar, which hides while you play, and tap-to-call links throughout.
 - **Local SEO.** It has `EntertainmentBusiness` JSON-LD (with price range), meta description, Open Graph tags and a custom share image.
@@ -39,6 +45,7 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 ├── js/main.js          # Prices, price checker, booking, feedback, scroll effects
 ├── js/arcade.js        # Mini-games (Reflex, Combo Memory, Penalty Kings)
 ├── js/retro.js         # 90s handheld: Snake, Brick Racer, Block Stack, Brick Breaker
+├── js/games2.js        # Street Racer, Space Blaster, Neon Runner
 ├── assets/img/         # Logo, lounge photos, share image
 └── docs/               # README screenshots
 ```

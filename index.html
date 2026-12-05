@@ -312,28 +312,51 @@
         <header class="section__head">
           <p class="kicker">04 · Free arcade</p>
           <h2>Warm up your thumbs. Play right here.</h2>
-          <p class="section__sub">Seven quick games made just for Console Corner, including a 90s-style handheld. Set a score, challenge your friends, then settle it on a big screen.</p>
+          <p class="section__sub">Ten quick games made just for Console Corner: racing, football, space battles and a 90s-style handheld. Set a score, challenge your friends, then settle it on a big screen.</p>
         </header>
 
         <div class="arcade">
           <div class="arcade__tabs" role="tablist" aria-label="Mini-games">
-            <button class="arcade__tab is-active" role="tab" aria-selected="true" aria-controls="game-reflex" id="tab-reflex" data-game="reflex">
+            <button class="arcade__tab is-active" role="tab" aria-selected="true" aria-controls="game-street" id="tab-street" data-game="street">
+              <span class="arcade__tab-ico">🏎️</span><span><b>Street Racer</b><small>Dodge traffic, grab coins</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-penalty" id="tab-penalty" data-game="penalty" tabindex="-1">
+              <span class="arcade__tab-ico">⚽</span><span><b>Penalty Kings</b><small>5 shots. Beat the keeper.</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-blaster" id="tab-blaster" data-game="blaster" tabindex="-1">
+              <span class="arcade__tab-ico">🚀</span><span><b>Space Blaster</b><small>Clear the alien waves</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-runner" id="tab-runner" data-game="runner" tabindex="-1">
+              <span class="arcade__tab-ico">🏃</span><span><b>Neon Runner</b><small>Jump. Don't stop.</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-retro" id="tab-retro" data-game="retro" tabindex="-1">
+              <span class="arcade__tab-ico">🕹️</span><span><b>90s Handheld</b><small>Snake · Racer · Blocks · Bricks</small></span>
+            </button>
+            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-reflex" id="tab-reflex" data-game="reflex" tabindex="-1">
               <span class="arcade__tab-ico">⚡</span><span><b>Reflex Test</b><small>How fast are you?</small></span>
             </button>
             <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-combo" id="tab-combo" data-game="combo" tabindex="-1">
               <span class="arcade__tab-ico">△</span><span><b>Combo Memory</b><small>Repeat the button combo</small></span>
             </button>
-            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-penalty" id="tab-penalty" data-game="penalty" tabindex="-1">
-              <span class="arcade__tab-ico">⚽</span><span><b>Penalty Kings</b><small>5 shots. Beat the keeper.</small></span>
-            </button>
-            <button class="arcade__tab" role="tab" aria-selected="false" aria-controls="game-retro" id="tab-retro" data-game="retro" tabindex="-1">
-              <span class="arcade__tab-ico">🕹️</span><span><b>90s Handheld</b><small>Snake · Racer · Blocks · Bricks</small></span>
-            </button>
           </div>
 
           <div class="arcade__screen">
+            <!-- Street Racer, Space Blaster, Neon Runner (js/games2.js) -->
+            <div class="game" id="game-street" role="tabpanel" aria-labelledby="tab-street">
+              <div class="game__hud"><span>Best: <b data-best="street">–</b></span><span class="game__keys">Steer: <kbd>←</kbd><kbd>→</kbd> or drag</span></div>
+              <canvas class="cg-canvas" id="streetCanvas" aria-label="Street Racer: steer your car to dodge traffic"></canvas>
+            </div>
+            <div class="game" id="game-blaster" role="tabpanel" aria-labelledby="tab-blaster" hidden>
+              <div class="game__hud"><span>Best: <b data-best="blaster">–</b></span><span class="game__keys">Move: <kbd>←</kbd><kbd>→</kbd> or drag · fires automatically</span></div>
+              <canvas class="cg-canvas" id="blasterCanvas" aria-label="Space Blaster: shoot the aliens"></canvas>
+            </div>
+            <div class="game" id="game-runner" role="tabpanel" aria-labelledby="tab-runner" hidden>
+              <div class="game__hud"><span>Best: <b data-best="runner">–</b></span><span class="game__keys">Jump: <kbd>Space</kbd> / <kbd>↑</kbd> or tap · hold to jump higher</span></div>
+              <canvas class="cg-canvas" id="runnerCanvas" aria-label="Neon Runner: jump over obstacles"></canvas>
+            </div>
+
             <!-- Reflex -->
-            <div class="game" id="game-reflex" role="tabpanel" aria-labelledby="tab-reflex">
+            <div class="game" id="game-reflex" role="tabpanel" aria-labelledby="tab-reflex" hidden>
               <div class="game__hud"><span>Best: <b data-best="reflex">–</b></span><span class="game__keys">Tap the pad or press <kbd>Space</kbd></span></div>
               <button class="reflex-pad" id="reflexPad" type="button" data-state="idle">
                 <span class="reflex-pad__big">Tap to start</span>
@@ -656,5 +679,6 @@
   <script src="js/main.js"></script>
   <script src="js/arcade.js"></script>
   <script src="js/retro.js"></script>
+  <script src="js/games2.js"></script>
 </body>
 </html>
