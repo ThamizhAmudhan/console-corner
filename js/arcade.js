@@ -19,6 +19,10 @@
     reflex:  { title: "Reflex Test",  unit: "ms", lowerIsBetter: true },
     combo:   { title: "Combo Memory", unit: "",   lowerIsBetter: false },
     penalty: { title: "Penalty Kings", unit: "/5", lowerIsBetter: false },
+    snake:   { title: "Snake",         unit: "",   lowerIsBetter: false },
+    racer:   { title: "Brick Racer",   unit: "",   lowerIsBetter: false },
+    blocks:  { title: "Block Stack",   unit: "",   lowerIsBetter: false },
+    bricks:  { title: "Brick Breaker", unit: "",   lowerIsBetter: false },
   };
 
   const showBest = (game) => {
@@ -80,6 +84,8 @@
     $$(".game").forEach((g) => (g.hidden = g.id !== `game-${game}`));
     Reflex.reset(); Combo.reset(); Penalty.reset();
     if (game === "penalty") Penalty.start();
+    $(".arcade__screen").classList.toggle("is-retro", game === "retro");
+    document.dispatchEvent(new CustomEvent("arcade:tab", { detail: game }));
   };
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => activate(t.dataset.game));
@@ -99,7 +105,7 @@
   };
   document.addEventListener("keydown", (e) => {
     if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || !arcadeInView()) return;
-    if (!result.hidden) return;
+    if (!result.hidden || active === "retro") return;
     if (e.code === "Space") {
       if (document.activeElement?.classList.contains("arcade__tab")) return;
       if (active === "reflex") { e.preventDefault(); Reflex.tap(); }
@@ -112,6 +118,15 @@
       }
     }
   });
+
+  // Shared API for the 90s handheld (js/retro.js)
+  window.CCArcade = {
+    showResult, saveBest, beep, hideResult, inView: arcadeInView,
+    getBest: (g) => store.get(g),
+    setReplay: (fn) => (replay = fn),
+    isActive: (g) => active === g,
+    resultOpen: () => !result.hidden,
+  };
 
   /* =========================================================
      1) REFLEX TEST — wait for red, tap fast. Average of 3.

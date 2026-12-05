@@ -8,20 +8,23 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 
 ![Desktop screenshot](docs/screenshot.jpg)
 
+| Prices & deals | 90s handheld arcade |
+|---|---|
+| ![Prices](docs/screenshot-prices.jpg) | ![Arcade](docs/screenshot-arcade.jpg) |
+
 ## Features
 
-- **Booking flow with no backend.** The form checks the name, phone number and date. It shows the start and end time, including the opening-offer bonus. Then it opens WhatsApp or SMS with the message filled in.
-- **Mobile first.** A sticky Call / Text / Book bar appears on phones, and there are tap-to-call links throughout.
-- **Free Arcade: 3 original mini-games** built from scratch with Canvas and the Web Audio API:
-  - ⚡ *Reflex Test*: wait for red, tap fast, average of 3 rounds
-  - △ *Combo Memory*: repeat a growing △ ○ ✕ □ button sequence (keyboard arrows supported)
-  - ⚽ *Penalty Kings*: time your shot past a diving keeper, 5 penalties
-  - Personal bests are saved in the visitor's browser. A "Challenge a friend" button shares the score on WhatsApp, and every result links to booking.
-- **Opening offer section** (book 1 hr, get ½ hr free), connected to the booking form.
-- **Local SEO.** It has `EntertainmentBusiness` structured data (JSON-LD), meta description and Open Graph tags for link previews on WhatsApp and Instagram.
-- **Accessible.** It uses semantic HTML, a skip link, labelled form fields, visible focus states and `prefers-reduced-motion` support.
-- **Fast.** No frameworks and no build step: plain HTML, CSS and JavaScript. Images load lazily.
-- Scroll reveal animations, an animated ticker and an embedded Google Map with a dark style.
+- **Booking flow with no backend.** Customers pick console, players, date, time and duration. The form shows a **live price estimate** with weekday deals applied, then opens WhatsApp or SMS with the booking already written.
+- **Prices & deals.** Per-hour prices for each console with add-ons for extra players, a **quick price checker** (which can send its choice straight into the booking form), Weekday Happy Hours (10% off, Mon–Fri 10 AM–4 PM) and Weekday Bonus Time (+½ hr free). All prices live in one `PRICING` object in `js/main.js`.
+- **Free Arcade: 7 original browser games** built from scratch with Canvas and the Web Audio API:
+  - ⚡ *Reflex Test*, △ *Combo Memory*, ⚽ *Penalty Kings*
+  - 🕹️ *Pocket 4-in-1*: a 90s brick-game style handheld with **Snake, Brick Racer, Block Stack and Brick Breaker** on a 10×20 LCD, with an on-screen D-pad and A/B buttons, keyboard controls, pause and hi-scores
+  - Personal bests are saved in the visitor's browser, a "Challenge a friend" button shares scores on WhatsApp, and every result links to booking
+- **Feedback.** A star rating, quick tags and a message that go to the owner on WhatsApp.
+- **Mobile first.** A sticky Call / Text / Book bar, which hides while you play, and tap-to-call links throughout.
+- **Local SEO.** It has `EntertainmentBusiness` JSON-LD (with price range), meta description, Open Graph tags and a custom share image.
+- **Accessible.** It uses semantic HTML, a skip link, labelled form fields, keyboard support, visible focus states and `prefers-reduced-motion` support.
+- **Fast.** Plain HTML, CSS and JavaScript. No frameworks, no build step.
 
 ## Tech
 
@@ -33,9 +36,10 @@ The site is built to turn visitors into bookings. Customers pick a console, date
 .
 ├── index.html          # All page sections
 ├── css/style.css       # Design system + responsive layout
-├── js/main.js          # Booking form, scroll effects, mobile bar
+├── js/main.js          # Prices, price checker, booking, feedback, scroll effects
 ├── js/arcade.js        # Mini-games (Reflex, Combo Memory, Penalty Kings)
-├── assets/img/         # Logo, lounge photos, opening poster
+├── js/retro.js         # 90s handheld: Snake, Brick Racer, Block Stack, Brick Breaker
+├── assets/img/         # Logo, lounge photos, share image
 └── docs/               # README screenshots
 ```
 
@@ -62,7 +66,7 @@ python3 -m http.server 8000
 |---|---|
 | Phone / WhatsApp number | `SHOP.phone` in `js/main.js`, plus the `tel:` / `wa.me` links in `index.html` |
 | Address, Instagram | "Visit" section and JSON-LD block in `index.html` |
-| Offer text | "Offer" section in `index.html`, and the `bonus` logic in `js/main.js` |
+| Prices & deals | `PRICING` at the top of `js/main.js`, and the Prices section text in `index.html` |
 | Colours, fonts | CSS variables at the top of `css/style.css` |
 
 ## Contact
