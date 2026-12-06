@@ -39,6 +39,15 @@ function whenFor(dateISO, hhmm) {
   return h >= fromHour && h < toHour ? "happy" : "weekday";
 }
 
+/* ---------- Logo: smooth scroll back to the top (cover photo) ---------- */
+document.querySelectorAll('a[href="#top"]').forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  })
+);
+
 /* ---------- Sticky nav border + mobile bar ---------- */
 const nav = document.querySelector(".nav");
 const quickbar = document.querySelector(".quickbar");
